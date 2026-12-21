@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The World of Elvis Ohis Airohi</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="crest">EA</div>
+        <div>
+          <p class="eyebrow">WAR COUNCIL // CYCLE 1</p>
+          <h1>THE WORLD OF <span>ELVIS OHIS AIROHI</span></h1>
+        </div>
+      </div>
+      <div class="turn-counter">
+        <span>TURN</span>
+        <strong id="turnNumber">01</strong>
+      </div>
+    </header>
+
+    <section class="command-grid">
+      <aside class="side-panel">
+        <div class="panel-heading">
+          <span>Kingdom Status</span>
+          <b id="statusText">SECURE</b>
+        </div>
+
+        <div class="resource-list">
+          <div class="resource">
+            <div class="resource-icon gold">◆</div>
+            <div><span>Imperial Gold</span><strong id="goldValue">240</strong></div>
+            <small id="goldDelta">+18 / turn</small>
+          </div>
+          <div class="resource">
+            <div class="resource-icon power">✦</div>
+            <div><span>War Power</span><strong id="powerValue">120</strong></div>
+            <small id="powerDelta">+12 / turn</small>
+          </div>
+          <div class="resource">
+            <div class="resource-icon people">●</div>
+            <div><span>Legions</span><strong id="legionValue">36</strong></div>
+            <small id="legionDelta">+4 / turn</small>
+          </div>
+        </div>
+
+        <div class="objective">
+          <p>PRIMARY OBJECTIVE</p>
+          <h2 id="objectiveTitle">Break the Veyra Siege</h2>
+          <div class="progress-track"><div id="objectiveProgress" class="progress-fill"></div></div>
+          <span id="objectiveCount">2 / 4 sectors liberated</span>
+        </div>
+
+        <button id="endTurn" class="end-turn"><span>End Turn</span><b>↗</b></button>
+      </aside>
+
+      <section class="battlefield-wrap">
+        <div class="map-toolbar">
+          <div><span class="live-dot"></span> LIVE THEATER</div>
+          <div class="map-coordinates">N 37° · E 41°</div>
+        </div>
+        <div id="map" class="battlefield" aria-label="World map">
+          <div class="terrain terrain-a"></div>
+          <div class="terrain terrain-b"></div>
+          <div class="terrain terrain-c"></div>
+          <svg class="routes" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M220 450 C330 390 350 280 470 260 S660 290 760 160"/>
+            <path d="M470 260 C510 380 650 430 820 390"/>
+            <path d="M220 450 C300 520 430 530 540 500"/>
+          </svg>
+
+          <button class="sector capital" data-sector="capital" style="--x:47%; --y:40%;">
+            <span class="sector-ring"><i>EA</i></span>
+            <strong>Airohi</strong><small>Capital</small>
+          </button>
+          <button class="sector allied" data-sector="west" style="--x:21%; --y:69%;">
+            <span class="sector-ring"><i>II</i></span>
+            <strong>West Haven</strong><small>Allied</small>
+          </button>
+          <button class="sector enemy" data-sector="north" style="--x:76%; --y:24%;">
+            <span class="sector-ring"><i>IV</i></span>
+            <strong>Veyra Citadel</strong><small>Enemy · 84</small>
+          </button>
+          <button class="sector allied" data-sector="east" style="--x:82%; --y:60%;">
+            <span class="sector-ring"><i>V</i></span>
+            <strong>Sunward Pass</strong><small>Allied</small>
+          </button>
+          <button class="sector neutral" data-sector="south" style="--x:54%; --y:77%;">
+            <span class="sector-ring"><i>III</i></span>
+            <strong>Golden Vale</strong><small>Neutral</small>
+          </button>
+        </div>
+      </section>
+
+      <aside class="intel-panel">
+        <div class="panel-heading">
+          <span>Sector Intel</span>
+          <b id="sectorStatus">SELECTED</b>
+        </div>
+        <div id="sectorInfo" class="sector-info">
+          <p class="sector-tag" id="sectorTag">ROYAL CAPITAL</p>
+          <h2 id="sectorName">Airohi</h2>
+          <p id="sectorDesc">The heart of the realm. Production and morale are at maximum capacity.</p>
+          <div class="intel-stat"><span>Defense</span><strong id="defenseValue">92%</strong></div>
+          <div class="intel-stat"><span>Control</span><strong id="controlValue">Elvis Realm</strong></div>
+          <div class="intel-stat"><span>Income</span><strong id="incomeValue">+18 gold</strong></div>
+        </div>
+        <div id="actionArea" class="action-area">
+          <button id="fortifyButton" class="action-button"><span>Fortify Sector</span><b>80 ◆</b></button>
+          <button id="attackButton" class="action-button danger" disabled><span>Attack</span><b>120 ✦</b></button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="battlefeed">
+      <span class="feed-label">COMMAND FEED</span>
+      <p id="battleFeed">Royal scouts report Veyra forces advancing near the northern ridge.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
